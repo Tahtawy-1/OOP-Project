@@ -10,7 +10,7 @@ Adi Al-Hourani
 Rawwad almansara 
 there's no constructor because the class has no variables.
 
-restaurant declares NightReport as a friend so it can read the restaurant's private tables without making them public.
+restaurant declares NightReport as a friend so it can read the restaurant s private tables without making them public.
 */
 
 #include <iostream>
