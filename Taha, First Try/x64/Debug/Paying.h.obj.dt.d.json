@@ -1,0 +1,12 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\pc\\desktop\\university\\oop\\oop project\\taha, first try\\taha, first try\\paying.h",
+        "ProvidedModule": "",
+        "Includes": [
+            "c:\\users\\pc\\desktop\\university\\oop\\oop project\\taha, first try\\taha, first try\\money.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

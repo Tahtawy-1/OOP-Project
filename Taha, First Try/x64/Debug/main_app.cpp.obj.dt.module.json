@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\main_app.obj",
+            "outputs": [
+                "x64\\Debug\\main_app.cpp.obj.dt.module.json",
+                "x64\\Debug\\main_app.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

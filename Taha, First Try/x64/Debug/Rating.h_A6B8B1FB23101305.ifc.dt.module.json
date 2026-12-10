@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\Rating.obj",
+            "outputs": [
+                "x64\\Debug\\Rating.h_A6B8B1FB23101305.ifc.dt.module.json",
+                "x64\\Debug\\Rating.h_A6B8B1FB23101305.ifc.dt.d.json",
+                "x64\\Debug\\Rating.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\Pc\\Desktop\\University\\OOP\\OOP Project\\Taha, First Try\\Taha, First Try\\Rating.h",
+                    "source-path": "c:\\users\\pc\\desktop\\university\\oop\\oop project\\taha, first try\\taha, first try\\rating.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}
