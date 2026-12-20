@@ -1,0 +1,64 @@
+Adi's Phase 2 update - ready to share with GC
+
+Inheritance implemented:
+Drink : public MenuItem
+MainDish : public MenuItem, public Rating
+Dessert : public MenuItem, public Rating
+
+MenuItem variables:
+maxNameLength, name, description, code, price, portions, liveItemCount, nextCode.
+Functions:
+MenuItem(), MenuItem(name, description, price, portions), MenuItem(other),
+~MenuItem(), getName(), getDescription(), getCode(), getPrice(), getPortions(),
+setName(name), setPrice(price), setPortions(portions), setDescription(description),
+addPortions(quantity = 1), removePortions(quantity), getMaxNameLength(),
+getLiveItemCount(), getNextCode(), print(), priceForQuantity(quantity, total).
+
+MainDish-specific variables:
+minSpiceLevel, maxSpiceLevel, spiceLevel, preparationTimeMinutes.
+Functions:
+MainDish(spiceLevel = 0, preparationTimeMinutes = 0),
+MainDish(name, description, price, portions, spiceLevel = 0,
+         preparationTimeMinutes = 0),
+MainDish(other), ~MainDish(), getSpiceLevel(), getPreparationTimeMinutes(),
+setSpiceLevel(spiceLevel), setPreparationTimeMinutes(preparationTimeMinutes),
+getMinSpiceLevel(), getMaxSpiceLevel(), print().
+Normal priceForQuantity is inherited from MenuItem; ratings come from Rating.
+
+Drink-specific variables/type:
+largeSurchargeFils, cupSize, hot; enum CupSize { small, medium, large }.
+Functions:
+Drink(cupSize = medium, hot = false),
+Drink(name, description, price, portions, cupSize = medium, hot = false),
+Drink(other), ~Drink(), getCupSize(), isHot(), setCupSize(cupSize), setHot(hot),
+getLargeSurchargeFils(), print(), priceForQuantity(quantity, total).
+
+Dessert-specific variables:
+freePortionInterval, containsNuts.
+Functions:
+Dessert(containsNuts = false),
+Dessert(name, description, price, portions, containsNuts = false),
+Dessert(other), ~Dessert(), getContainsNuts(), setContainsNuts(containsNuts),
+getFreePortionInterval(), print(), priceForQuantity(quantity, total).
+Ratings come from Rating.
+
+The common pricing signature is:
+bool priceForQuantity(int quantity, Money& total) const
+It returns false without changing total for invalid quantities or overflow.
+Drink and Dessert use inherited getPrice(); no unitPrice parameter is needed.
+Use direct calls on Drink/Dessert for their special prices. Base-pointer menu
+calls keep normal pricing. MainDish does not duplicate the normal price rule.
+All four classes have header-only bodies, create/destroy messages and copy
+constructors. MenuItem copies own independent descriptions and get fresh codes.
+Build with C++17 or later for the header-only inline static counters.
+
+Integration still needed from teammates:
+Implement Money's declared methods and Rating's methods/destructor/messages.
+Replace the old four headers under "Taha, First Try" with these updated versions
+when assembling the team folder. Do not compile two versions of the same class.
+The diagram shows Adi's section only, for merging into the team's full diagram.
+Isolated runtime checks passed; the complete restaurant was not built because
+the dependency implementations are not yet in the fetched main branch.
+
+Phase 2 branch: https://github.com/Tahtawy-1/OOP-Project/tree/Adi
+This report has not been sent to GC.

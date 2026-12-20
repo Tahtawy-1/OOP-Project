@@ -1,0 +1,87 @@
+Adi - Phase 2 review
+
+Scope and location
+Updated MenuItem.h, MainDish.h, Drink.h and Dessert.h at the root of branch Adi,
+where Adi's Phase 1 files already live. The shared main branch currently stores
+the team's assembled project under "Taha, First Try". During team integration,
+use these four headers to replace their older counterparts in that directory;
+do not leave two competing definitions on a project's include path.
+No teammate-owned class or main program was changed. main/master were not changed.
+Phase 2 changes are prepared on branch Adi.
+
+Inheritance from the supplied Inheritance.md
+Drink publicly derives from MenuItem only.
+MainDish and Dessert publicly derive from MenuItem and Rating.
+All three pass shared constructor arguments to MenuItem. Rated classes construct
+Rating after MenuItem. Copies explicitly copy both applicable bases and print a
+creation message. Destruction runs the derived destructor, Rating if applicable,
+then MenuItem. Rating's own destruction message depends on its teammate's update.
+No item fields or rating totals are duplicated in derived classes.
+
+Header-only code
+All of Adi's function bodies are inside their headers. C++17 or later is required
+for inline static counters, as permitted by the supplied inheritance checklist.
+There are no class implementation .cpp files, templates, containers, exceptions,
+smart pointers, virtual functions or // comments in these four headers.
+Names and IDs remain omitted following the user's earlier instruction.
+
+MenuItem behaviour
+The name accepts 1..50 characters. Invalid name changes leave the current name
+unchanged. Description accepts any length, including empty; null is rejected.
+Replacement description storage is allocated before the old buffer is released,
+so setting a description from its own existing text is safe.
+Copy construction owns an independent description and receives a new const code.
+The live count decreases on destruction; the next code never decreases.
+Setters return *this. Negative price and stock are rejected unchanged.
+addPortions() defaults to one; invalid additions, overflow and insufficient stock
+removal are refused without mutation.
+Invalid constructor fields fall back independently to valid defaults: Unnamed,
+empty description, zero price/stock, spice 0, prep 0, or medium size as applicable.
+Existing category-only default constructors are retained for default objects and
+arrays. New full constructors also accept name, description, price and portions.
+Copy assignment is unsupported; the const code prevents generated assignment.
+Menu must refer to objects without deleting them. Destroy derived objects through
+their concrete type; the base destructor is intentionally not virtual in this
+inheritance-only phase.
+
+Pricing and printing
+bool priceForQuantity(int quantity, Money& total) const uses inherited getPrice().
+The previous Phase 1 unitPrice argument is removed: callers now supply only the
+quantity and output Money. Positive quantities are required; bad quantities or
+integer overflow return false and leave total unchanged. Calculations use fils.
+MenuItem: quantity times base price. MainDish inherits this exact implementation.
+Drink: add 500 fils to each large drink's unit price before multiplication.
+Dessert: charge quantity - quantity / 3 portions.
+These functions calculate prices; they do not deduct stock.
+No virtual dispatch is introduced. Calls through MenuItem pointers use normal
+pricing and shared printing, as required for menu/table operations. Call Drink
+and Dessert directly to demonstrate their category pricing.
+MenuItem::print() prints shared details without a trailing newline. Derived print
+functions append their category details and a newline. A plain-item/menu caller
+can append its own newline after the base print.
+
+Dependencies and testing
+The fetched main branch (a04ad4c) still has declarations only for Money and Rating.
+Adi's code uses Money(), getFils() const, setFils(int), print() const, and its normal
+value copy operations, plus Rating() and Rating's copy construction.
+Smadi still needs to implement Rating, including the destructor and lifecycle
+messages requested by Inheritance.md. The owner of Money must implement its
+declared interface. These four headers alone cannot link the complete program.
+No substitute Money.h or Rating.h is included in Adi's deliverables.
+
+Validation used snapshots of the team's actual Money.h and Rating.h declarations,
+with isolated test-only implementations outside the repository. C++17 checks used
+-Wall -Wextra -Wpedantic -Werror. Tests cover inheritance, const access, default
+arrays, independent dynamic copies, retained/new codes, live counts, multi-file
+counter linkage, 50-character names, 500-character descriptions, null/invalid
+inputs, stock limits, price overflow, category details, ratings independence and
+normal base-pointer versus direct category pricing. The required examples pass:
+one large 1.500 JD drink -> 2.000 JD; three 2.000 JD desserts -> 4.000 JD.
+This verifies Adi's portion with dependency fixtures, not the whole restaurant or
+the final implementations of teammates' classes. Full integration must be rerun
+once those implementations are available.
+
+Class diagram
+classDiagram.svg and classDiagram.dot cover Adi's four classes and their Money
+and Rating relationships. Their inheritance is now implemented, not merely
+planned. Merge this section into the group's eleven-class diagram.
