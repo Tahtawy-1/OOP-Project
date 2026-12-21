@@ -1,43 +1,133 @@
 #ifndef TABLE_H
 #define TABLE_H
 
-class Menu;
-class Money;
+#include "Money.h"
+#include "MenuItem.h"
+#include "Menu.h"
 
 class Table
 {
 private:
     static const int maxItems = 50;
 
-    int  number;
-    int  capacity;
-    int  groupSize;
-    int  orders[maxItems];
-    bool used;
-    int  guestsServed;
+    int  number = 0;
+    int  capacity = 4;
+    int  groupSize = 0;
+    int  orders[maxItems] = {};
+    bool used = false;
+    int  guestsServed = 0;
 
 public:
-    Table(int num = 0);
+    Table() = default;
 
-    bool setNumber(int num);
+    bool setNumber(int num)
+    {
+        if (num < 1 || num > 20)
+            return false;
 
-    int  getNumber() const;
-    int  getCapacity() const;
-    int  getGroupSize() const;
-    int  getGuestsServed() const;
-    int  getOrderQuantity(int position) const;
+        number = num;
+        if (num <= 12)
+            capacity = 4;
+        else
+            capacity = 6;
+        return true;
+    }
 
-    bool isAvailable() const;
-    bool wasUsed() const;
+    int  getNumber() const
+    {
+        return number;
+    }
 
-    bool seatGroup(int size);
-    bool addOrder(int position, int quantity, Menu& menu);
+    int  getCapacity() const
+    {
+        return capacity;
+    }
 
-    Money calculateSubtotal(const Menu& menu) const;
+    int  getGroupSize() const
+    {
+        return groupSize;
+    }
 
-    bool completePayment();
+    int  getGuestsServed() const
+    {
+        return guestsServed;
+    }
 
-    static int getMaxItems();
+    int  getOrderQuantity(int position) const
+    {
+        if (position < 0 || position >= maxItems)
+            return 0;
+        return orders[position];
+    }
+
+    bool isAvailable() const
+    {
+        return groupSize == 0;
+    }
+
+    bool wasUsed() const
+    {
+        return used;
+    }
+
+    bool seatGroup(int size)
+    {
+        if (!isAvailable())
+            return false;
+        if (size <= 0 || size > capacity)
+            return false;
+
+        groupSize = size;
+        used = true;
+        return true;
+    }
+
+    bool addOrder(int position, int quantity, Menu& menu)
+    {
+        if (isAvailable())
+            return false;
+        if (quantity <= 0)
+            return false;
+        if (!menu.isValidPosition(position))
+            return false;
+
+        MenuItem* item = menu.getItem(position);
+        if (quantity > item->getPortions())
+            return false;
+
+        item->removePortions(quantity);
+        orders[position] += quantity;
+        return true;
+    }
+
+    Money calculateSubtotal(const Menu& menu) const
+    {
+        Money total;
+        for (int i = 0; i < menu.getCount(); i++)
+        {
+            MenuItem* item = menu.getItem(i);
+            Money linePrice = item->getPrice().multiply(orders[i]);
+            total = total.add(linePrice);
+        }
+        return total;
+    }
+
+    bool completePayment()
+    {
+        if (isAvailable())
+            return false;
+
+        guestsServed += groupSize;
+        groupSize = 0;
+        for (int i = 0; i < maxItems; i++)
+            orders[i] = 0;
+        return true;
+    }
+
+    static int getMaxItems()
+    {
+        return maxItems;
+    }
 };
 
 #endif

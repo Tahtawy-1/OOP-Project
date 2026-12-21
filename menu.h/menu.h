@@ -1,7 +1,10 @@
 #ifndef MENU_H
 #define MENU_H
 
-class MenuItem;
+#include <iostream>
+#include "Money.h"
+#include "MenuItem.h"
+using namespace std;
 
 class Menu
 {
@@ -9,27 +12,128 @@ private:
     static const int maxCapacity = 50;
 
     MenuItem** items;
-    const int capacity;
+    int capacity;
     int count;
 
 public:
-    Menu(int cap = maxCapacity);
-    Menu(const Menu& other);
-    ~Menu();
+    Menu(int cap = maxCapacity)
+    {
+        if (isValidCapacity(cap))
+            capacity = cap;
+        else
+            capacity = maxCapacity;
 
-    bool addItem(MenuItem* item);
-    MenuItem* getItem(int position) const;
+        count = 0;
+        items = new MenuItem*[capacity];
+        for (int i = 0; i < capacity; i++)
+            items[i] = nullptr;
+        cout << "[create] Menu (capacity " << capacity << ")" << endl;
+    }
 
-    int  getCapacity() const;
-    int  getCount() const;
-    bool isFull() const;
-    bool isEmpty() const;
-    bool isValidPosition(int position) const;
-    int  findItem(int code) const;
+    Menu(const Menu& other)
+    {
+        capacity = other.capacity;
+        count = other.count;
+        items = new MenuItem*[capacity];
+        for (int i = 0; i < capacity; i++)
+            items[i] = other.items[i];
+        cout << "[create] Menu (copy)" << endl;
+    }
 
-    void print() const;
+    ~Menu()
+    {
+        delete[] items;
+        cout << "[destroy] Menu (pointer array only)" << endl;
+    }
 
-    static int getMaxCapacity();
+    bool addItem(MenuItem* item)
+    {
+        if (item == nullptr)
+            return false;
+        if (isFull())
+            return false;
+        if (findItem(item->getCode()) != -1)
+            return false;
+
+        items[count] = item;
+        count++;
+        return true;
+    }
+
+    MenuItem* getItem(int position) const
+    {
+        if (!isValidPosition(position))
+            return nullptr;
+        return items[position];
+    }
+
+    int getCapacity() const
+    {
+        return capacity;
+    }
+
+    int getCount() const
+    {
+        return count;
+    }
+
+    bool isFull() const
+    {
+        return count == capacity;
+    }
+
+    bool isEmpty() const
+    {
+        return count == 0;
+    }
+
+    bool isValidPosition(int position) const
+    {
+        return position >= 0 && position < count;
+    }
+
+    int findItem(int code) const
+    {
+        for (int i = 0; i < count; i++)
+        {
+            if (items[i]->getCode() == code)
+                return i;
+        }
+        return -1;
+    }
+
+    Money getStockValue() const
+    {
+        Money total;
+        for (int i = 0; i < count; i++)
+        {
+            Money itemValue = items[i]->getPrice().multiply(items[i]->getPortions());
+            total = total.add(itemValue);
+        }
+        return total;
+    }
+
+    void print() const
+    {
+        for (int i = 0; i < count; i++)
+        {
+            cout << "  " << i + 1 << ". #" << items[i]->getCode() << " ";
+            cout << items[i]->getName() << " | ";
+            items[i]->getPrice().print();
+            cout << " base | stock " << items[i]->getPortions();
+            cout << " | " << items[i]->getDescription() << endl;
+        }
+    }
+
+    static int getMaxCapacity()
+    {
+        return maxCapacity;
+    }
+
+    static bool isValidCapacity(int cap)
+    {
+        return cap >= 1 && cap <= maxCapacity;
+    }
 };
 
 #endif
