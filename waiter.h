@@ -28,7 +28,7 @@ public:
     ~Waiter()
     {
         numberWaiters--;
-        cout << "[destroy] waiter #" << staffNumber << endl;
+        cout << "[destroy] waiiter #" << staffNumber << endl;
     }
 
     int getStaffNumber() const 
