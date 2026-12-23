@@ -1,45 +1,55 @@
-#ifndef WAITER_H
-#define WAITER_H
+#pragma once
+#include <iostream>
 #include <string>
+#include "Rating.h"
 using namespace std;
-/*
-    
-Zaid Yaseen 20250187
-Zaid Smadi 
-Taha Amro 
-Adi Al-Hourani 
-Rawwad almansara 20250192
-the default constructor can be called with no arguments so arrays of waiters work
-staffNumber is const it never changes
 
-a copy gets a new staff number and the destructor decreases the counnt
-
-creating more waiters make will prin an error message
-*/
-class waiter
+class Waiter : public Rating
 {
     const int staffNumber;
     const string name;
-    static int numberWaiters; 
+    static int numberWaiters;
     static int nextStaffNumber;
-    static const int maxWaiters;
-    public:
-        //constructors
-        waiter(string n = "");
-        waiter(const waiter& other);
-        ~waiter();
-        //getters
-        int getStaffNumber() const;
-        string getName() const;
-        //static
-        static int getnextStaffNumber();
-        static int getNumberWaiters();
-        static int getMaxWaiters(); 
-        //print
-        void print() const;
+public:
+    Waiter(string n = "") : staffNumber(nextStaffNumber), name(n)
+    {
+        nextStaffNumber++;
+        numberWaiters++;
+        cout << "[creat] waitr #" << staffNumber << endl;
+    }
 
+    Waiter(const Waiter& other) : Rating(other),staffNumber(nextStaffNumber), name(other.name)
+    {
+        nextStaffNumber++;
+        numberWaiters++;
+        cout << "[create] waiter #" << staffNumber << endl;
+    }
+
+    ~Waiter()
+    {
+        numberWaiters--;
+        cout << "[destroy] waiter #" << staffNumber << endl;
+    }
+
+    int getStaffNumber() const 
+        {
+            return staffNumber;
+        }
+    string getName() const 
+        {
+            return name;
+        }
+    static int getnextStaffNumber() 
+        {
+            return nextStaffNumber;
+        }
+
+    void print() const
+    {
+        cout << "waiter #" << staffNumber << " " << name << ": ";
+        printRating();
+    }
 };
 
-
-
-#endif
+int Waiter::numberWaiters= 0;
+int Waiter::nextStaffNumber = 17;
