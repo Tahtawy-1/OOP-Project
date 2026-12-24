@@ -41,6 +41,43 @@ public:
         ratingCount++;
         return true;
     }
+
+    bool hasRatings() const {
+        return ratingCount > 0;
+    }
+
+    bool getAverage(double& average) const {
+        if (ratingCount == 0) {
+            return false;
+        }
+        average = static_cast<double>(ratingSum) / ratingCount;
+        return true;
+    }
+
+    void printRating() const {
+        double average;
+        if (!getAverage(average)) {
+            std::cout << "no ratings";
+            return;
+        }
+        std::cout << ratingCount << " rating(s), average " << average;
+    }
+
+    int getRatingSum() const {
+        return ratingSum;
+    }
+
+    int getRatingCount() const {
+        return ratingCount;
+    }
+
+    static int getMinRating() {
+        return minRating;
+    }
+
+    static int getMaxRating() {
+        return maxRating;
+    }
 };
 
 #endif
